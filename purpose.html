@@ -1,0 +1,109 @@
+<!-- The head and header is justifyied in the home section and is essentially the same-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A2Z Recyclers — Purpose</title>
+  <meta name="description" content="Mission, vision, values, and objectives of A2Z Recyclers." />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+<header>
+  <div class="topbar" role="banner">
+    <!-- Logo (left) -->
+    <a href="index.html" class="logo" aria-label="A2Z Recyclers Home">
+      <img src="images/logo.png" alt="A2Z Recyclers logo" width="112" height="112">
+    </a>
+
+    <!-- Centered Navigation -->
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="purpose.html" aria-current="page">Purpose</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+
+    <!-- Clock Widget (right) -->
+    <div class="clock-box">
+      <div id="clock" aria-label="Clock widget" role="timer">[clock]</div>
+    </div>
+  </div>
+</header>
+
+<!-- The main section doesnt have any new tags or features that the home page doesnt cover-->  
+  <main id="main">
+  <section class="page-hero" aria-labelledby="purpose">
+      <h1 id="purpose">PURPOSE</h1>
+    <!--  <p>We promote recycling practices that reduce extraction of raw materials and greenhouse gas emissions while protecting air and water quality.</p> ** i thought this looked ugly -->
+    </section>
+
+    <section aria-labelledby="mission">
+      <h2 id="mission">Mission</h2>
+      <p>We connect good recycling habits to a healthier planet and aim to make recycling a daily habit, not a chore.</p>
+    </section>
+
+    <section aria-labelledby="vision">
+      <h2 id="vision">Vision</h2>
+      <p>Recycling habits in every household and business organisation.</p>
+    </section>
+
+    <section aria-labelledby="values">
+      <h2 id="values">Values</h2>
+      <ul>
+        <li><strong>Commitment:</strong> Reduce pollution.</li>
+        <li><strong>Teamwork:</strong> Work collectively as a society.</li>
+        <li><strong>Responsibility:</strong> Help everyone understand the impact of habits.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="short-term">
+      <h2 id="short-term">Short-Term Objectives</h2>
+      <ul>
+        <li>Publish easy “what to recycle” guides for families, schools, and businesses.</li>
+        <li>Run community workshops and school outreach programs.</li>
+        <li>Improve site accessibility and mobile usability.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="gallery">
+      <h2 id="gallery">Highlights</h2>
+      <div class="figure-row">
+        <figure>
+          <img src="images/purpose-1.jpg" alt="Community members recycling together" width="240" height="240" />
+          <!-- figcaption is new but its just grouped with the figure and is litterally just a caption-->
+          <figcaption>Community Action</figcaption>
+        </figure>
+        <figure>
+          <img src="images/purpose-2.jpg" alt="Sorted recyclable materials ready for processing" width="240" height="240" />
+          <figcaption>Responsible Sorting</figcaption>
+        </figure>
+      </div>
+      <!-- <p>Recycling saves energy and reduces pollution, supporting climate goals.</p> ** i thought this looked ugly -->
+    </section>
+  </main>
+<!-- Nothing new in the footer either, again please just refer back to the home page comments-->
+  <footer>
+    <nav aria-label="Footer">
+      <ul>
+        <li>&copy; 2024 A2Z Recyclers</li>
+        <li><a href="privacy.html" rel="privacy-policy">Privacy</a></li>
+<li><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+<li><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
+<li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+      </ul>
+    </nav>
+  </footer>
+  <script src="clock.js"></script>
+</body>
+</html>
+

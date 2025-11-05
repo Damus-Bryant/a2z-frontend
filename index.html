@@ -1,0 +1,97 @@
+<!-- Ned, because your making me do this the hard way I am just going to justify some of the HTML using comments-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- To meet the responsive requirement for different devices-->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Title tag shows on the browser tab-->
+  <title>A2Z Recyclers — Home</title>
+  <meta name="description" content="A2Z Recyclers — Make Earth Green Again. Recycling basics, projects and contact information." />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+  <!-- The external CSS-->
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- body tag is the first tag outside the meta data-->
+<body>
+  <!-- This is a WCAG 2.1 accessibility requirement for keyboard and screen-reader users bypass the header-->
+  <a href="#main" class="skip-link">Skip to content</a>
+<!-- The header tag which is different from the head! Contains the top navigation and logo-->
+<header>
+  <div class="topbar" role="banner">
+    <a href="index.html" class="logo" aria-label="A2Z Recyclers Home">
+      <img src="images/logo.png" alt="A2Z Recyclers logo" width="112" height="112">
+    </a>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="purpose.html">Purpose</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+
+    <div class="clock-box">
+      <div id="clock" aria-label="Clock widget" role="timer">[clock]</div>
+    </div>
+  </div>
+</header>
+<!-- The main content is pretty self explanitory but lets go through it anyway-->
+ <!-- Main tag is primary content area. id=main is a HTML identifier used for css, js and accessibility-->
+  <main id="main">
+    <!-- We have a section tag here, sort of like a div with a theme...-->
+    <section aria-label="Hero banner">
+      <!-- Look! a figure tag we dont need... Lets keep it for semantic clarity and future flexibility-->
+      <figure>
+        <!-- An image tag which links to an image a folder up and we also have an alt just incase the image cant load-->
+        <img src="images/hero-placeholder.jpg" alt="Recycling themed banner image" width="960" height="360" />
+      </figure>
+      <!-- Heading 1!!!-->
+      <h1>MAKE EARTH GREEN AGAIN</h1>
+      <!-- A div to group things together and be a css hook. "role group" An accessibility element. "Aria lable" accessibility readable name-->
+      <div class="cta-group" role="group" aria-label="Primary actions">
+        <!-- class btn a CSS hook, some links in an <a> tag with hyperlinks...-->
+        <a class="btn" href="recycling-basics.html">Recycling Basics</a>
+        <a class="btn" href="projects.html">Projects</a>
+        <a class="btn" href="contact.html">Contact</a>
+      </div>
+    </section>
+
+    <!-- More accessibility labelledby because its a heading etc (we have also previously explained what section tags are)-->
+    <!-- Then a heading 2 that is the readable lable followed be a paragraph tag with a paragraph in it-->
+
+    <section aria-labelledby="why-recycle">
+      <h2 id="why-recycle">Why recycle?</h2>
+      <p>Recycling reduces waste to landfills, prevents pollution, conserves resources and energy, and creates jobs.</p>
+    </section>
+
+    <section aria-labelledby="upcoming">
+      <h2 id="upcoming">Upcoming event</h2>
+      <!-- A strong tag! To give strong emphisis, like bold text but different!-->
+      <p><strong>Kids Recycling Workshop:</strong> Fri 16-Sun 18 Nov — Baden Powell Scout Centre, Pennant Hills, NSW. Register via the Contact form (add “Register me” in your enquiry).</p>
+    </section>
+
+  </main>
+<!-- The footer tag contains navigation and social media links-->
+  <footer>
+    <nav aria-label="Footer">
+      <ul>
+        <!-- &copy; makes the copyright symbol-->
+        <li>&copy; 2024 A2Z Recyclers</li>
+        <li><a href="privacy.html" rel="privacy-policy">Privacy</a></li>
+        <!-- Social media icons as needed-->
+<li><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+<li><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
+<li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+      </ul>
+    </nav>
+  </footer>
+  <script src="clock.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+/* I wish I had more time to play around with this CSS but alas, deadlines...  */
+/* My regretful Google fonts comment for my chosen "poppins" font for headings and "open sans" for text  */
+/* Note: external font imports removed to avoid validator warnings; relying on system fonts or any fonts linked in HTML. */
+
+/* Base reset  */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #222;
+  min-height: 100vh;
+}
+
+/* Let main span full width, just add some bottom space */
+main {
+  margin-bottom: 3rem;
+}
+
+/* Center normal content, but NOT the hero sections */
+main > section:not([aria-label="Hero banner"]):not(.page-hero),
+main > h1 {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Accessibility: Skip link  */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  background: #ffa200;
+  color: #000;
+  padding: 0.5em 1em;
+  z-index: 1000;
+  font-weight: 600;
+}
+
+/* Typography of my poorly chosen fonts  */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #7b2e0f;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+p { margin-bottom: 1em; }
+
+/* The links  */
+a {
+  text-decoration: underline;
+  color: #0156a3;
+  transition: color 0.3s ease;
+}
+a:hover { color: #ffa200; }
+a:visited { color: #7b2e0f; }
+a:focus-visible {
+  outline: 2px solid #ffa200;
+  outline-offset: 2px;
+}
+
+/* Header and Navigation  */
+header {
+  background-color: #0156a3;
+  color: white;
+  padding: 1rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* keeps logo left, clock right */
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+nav {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* centers the nav horizontally */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+nav a {
+  color: white;
+  font-weight: 600;
+  padding-bottom: 0.25em;
+}
+nav a:hover,
+nav a:focus-visible {
+  color: #ffa200;
+}
+nav a[aria-current="page"] {
+  border-bottom: 3px solid #ffa200;
+}
+
+.clock-box {
+  background-color: rgba(1, 86, 163, 0.85);
+  border: 2px solid rgba(61, 161, 255, 0.7);
+  border-radius: 12px;       /* rounded edges */
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); /* soft shadow for depth */
+}
+
+#clock {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+/* Hero banner...  */
+section[aria-label="Hero banner"] {
+  text-align: center;
+  padding: 2em 1em;
+  background: linear-gradient(
+    to bottom,
+    rgba(1, 86, 163, 0.5),
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+/* Reusable page hero (same gradient as home hero) */
+.page-hero {
+  text-align: center;
+  padding: 2em 1em;
+  background: linear-gradient(
+    to bottom,
+    rgba(1, 86, 163, 0.5),
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+/* Optional: keep the heading tidy inside the hero */
+.page-hero h1 {
+  margin-bottom: 0.5rem;
+}
+
+section[aria-label="Hero banner"] img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+h1 {
+  font-size: 2.5rem;
+  margin: 1rem 0;
+  animation: fadeSlide 1.5s ease-out;
+}
+
+/* CTA Buttons!!! */
+.cta-group {
+  margin-top: 1em;
+}
+.cta-group .btn {
+  background-color: #ffa200;
+  color: #000;
+  padding: 0.75em 1.5em;
+  border-radius: 4px;
+  margin: 0.5em;
+  display: inline-block;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.cta-group .btn:hover {
+  background-color: #ffb733;
+}
+
+/* My amazing animation */
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* The requested transparency  */
+.transparent-box {
+  max-width: 960px;
+  margin: 2rem auto;
+  background-color: rgba(1, 86, 163, 0.4);
+  padding: 1.5em;
+  border-radius: 0.5em;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer colour etc  */
+footer {
+  background: #7b2e0f;
+  color: white;
+  text-align: center;
+  padding: 1em;
+  font-size: 0.9rem;
+}
+footer ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* The responsive layouts  */
+@media (max-width: 992px) {
+  .topbar { flex-direction: column; text-align: center; }
+  nav ul { justify-content: center; }
+}
+@media (max-width: 768px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 2rem; }
+}
+@media (max-width: 576px) {
+  .cta-group .btn {
+    display: block;
+    width: 80%;
+    margin: 0.5em auto;
+  }
+  footer ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Space between sections (but keep hero full-width) */
+main > section:not([aria-label="Hero banner"]) {
+  margin-bottom: 2rem;
+}
+
+/* Headings inside main */
+main > h1 {
+  text-align: center;
+  margin: 1.5rem 0 1rem;
+}
+
+main h2 {
+  margin-top: 1.25rem;
+}
+
+/* Projects page: image + text cards */
+main article {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+main article .thumb img {
+  display: block;
+  border-radius: 0.5rem;
+}
+
+/* Purpose page gallery */
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.figure-row figure {
+  flex: 1 1 200px;
+  text-align: center;
+}
+
+.figure-row img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* Stack cards on smaller screens */
+@media (max-width: 768px) {
+  main {
+    margin: 1.5rem auto;
+  }
+
+  main article {
+    flex-direction: column;
+  }
+}
