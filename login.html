@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A2Z Recyclers — Login</title>
+  <meta name="description" content="Login to the A2Z Recyclers website to manage your details and stay up to date with recycling projects and programs." />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- This is a WCAG 2.1 accessibility requirement for keyboard and screen-reader users bypass the header-->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="topbar" role="banner">
+      <a href="index.html" class="logo" aria-label="A2Z Recyclers Home">
+        <img src="images/logo.png" alt="A2Z Recyclers logo" width="112" height="112">
+      </a>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="purpose.html">Purpose</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html" aria-current="page">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="clock-box">
+        <div id="clock" aria-label="Clock widget" role="timer">[clock]</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="login-heading">
+      <h1 id="login-heading">LOGIN</h1>
+    </section>
+
+    <section aria-labelledby="login-intro">
+      <h2 id="login-intro">Member login</h2>
+      <p>
+        Use this page to log in to the A2Z Recyclers website. In a real system this would allow you to manage your details,
+        book workshops and stay updated on community recycling projects.
+      </p>
+    </section>
+
+    <section aria-label="Login form" class="feature-section">
+      <article class="feature-card">
+        <h2>Sign in to your account</h2>
+        <p>Fields marked with * are required.</p>
+
+        <form action="#" method="post" novalidate aria-describedby="login-status">
+          <div class="form-row">
+            <label for="email">Email address *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              aria-required="true"
+            >
+          </div>
+
+          <div class="form-row">
+            <label for="password">Password *</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              aria-required="true"
+            >
+          </div>
+
+          <div class="form-row">
+            <label for="role">Login as</label>
+            <select id="role" name="role">
+              <option value="">Please select</option>
+              <option value="community">Community member</option>
+              <option value="school">School / education partner</option>
+              <option value="business">Business / organisation</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <input type="checkbox" name="remember">
+              Remember me on this device
+            </label>
+          </div>
+
+          <button type="submit">Log in</button>
+
+          <p id="login-status" class="status" aria-live="polite">
+            This is a demonstration page only – the login is not currently active.
+          </p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <ul>
+        <li>&copy; 2024 A2Z Recyclers</li>
+        <li><a href="privacy.html" rel="privacy-policy">Privacy</a></li>
+        <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+        <li><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
+        <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="clock.js"></script>
+</body>
+</html>

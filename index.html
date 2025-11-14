@@ -77,6 +77,90 @@
       <p><strong>Kids Recycling Workshop:</strong> Fri 16-Sun 18 Nov — Baden Powell Scout Centre, Pennant Hills, NSW. Register via the Contact form (add “Register me” in your enquiry).</p>
     </section>
 
+    <!-- Emerging Web Technologies Demo -->
+<section aria-label="Emerging web technologies demo" class="feature-section">
+
+  <!-- Feature A: Vue.js Newsletter Signup -->
+  <article class="feature-card" aria-labelledby="newsletter-heading">
+    <h2 id="newsletter-heading">Newsletter Signup (Vue.js Demo)</h2>
+    <p>Sign up to receive news, specials and product updates. This is a demo only – your details are not stored.</p>
+
+    <div id="newsletter-app">
+      <form @submit.prevent="handleSubmit" novalidate aria-describedby="newsletter-status">
+        <div class="form-row">
+          <label for="nl-name">Name (required)</label>
+          <input
+            id="nl-name"
+            type="text"
+            v-model.trim="form.name"
+            :aria-invalid="errors.name ? 'true' : 'false'"
+            aria-required="true"
+          >
+          <p v-if="errors.name" class="error">{{ errors.name }}</p>
+        </div>
+
+        <div class="form-row">
+          <label for="nl-email">Email (required)</label>
+          <input
+            id="nl-email"
+            type="email"
+            v-model.trim="form.email"
+            :aria-invalid="errors.email ? 'true' : 'false'"
+            aria-required="true"
+          >
+          <p v-if="errors.email" class="error">{{ errors.email }}</p>
+        </div>
+
+        <div class="form-row">
+          <label for="nl-category">Main product category of interest</label>
+          <select id="nl-category" v-model="form.category">
+            <option value="">Please select</option>
+            <option>Running & Fitness</option>
+            <option>Team Sports</option>
+            <option>Outdoor & Camping</option>
+            <option>Footwear</option>
+            <option>Kids & Juniors</option>
+          </select>
+        </div>
+
+        <button type="submit">Join Newsletter</button>
+      </form>
+
+      <p id="newsletter-status" class="status" v-if="statusMessage">
+        {{ statusMessage }}
+      </p>
+    </div>
+  </article>
+
+  <!-- Feature B: FAQ Chatbot (simple JS demo) -->
+  <article class="feature-card" aria-labelledby="chatbot-heading">
+    <h2 id="chatbot-heading">FAQ Helper Chatbot (Demo)</h2>
+    <p>Ask a question about orders, payments, shipping or returns. The bot will try to match an answer from our FAQ.</p>
+
+    <div id="chatbot" class="chatbot">
+      <div class="chat-window" aria-live="polite">
+        <div class="chat-message bot">
+          <strong>Bot:</strong> Hi! Ask me something like “What payment methods do you accept?” or “Do you ship internationally?”.
+        </div>
+      </div>
+
+      <form id="chatbot-form">
+        <label class="visually-hidden" for="chatbot-input">Type your question</label>
+        <input
+          id="chatbot-input"
+          type="text"
+          placeholder="Type your question here..."
+          autocomplete="off"
+        >
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </article>
+
+</section>
+
+
+
   </main>
 <!-- The footer tag contains navigation and social media links-->
   <footer>
@@ -93,5 +177,125 @@
     </nav>
   </footer>
   <script src="clock.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+// ==========================
+// Feature A: Vue Newsletter
+// ==========================
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      form: {
+        name: '',
+        email: '',
+        category: ''
+      },
+      errors: {},
+      statusMessage: ''
+    };
+  },
+  methods: {
+    validate() {
+      this.errors = {};
+      if (!this.form.name) {
+        this.errors.name = 'Please enter your name.';
+      }
+      if (!this.form.email) {
+        this.errors.email = 'Please enter your email address.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email)) {
+        this.errors.email = 'Please enter a valid email address.';
+      }
+      return Object.keys(this.errors).length === 0;
+    },
+    handleSubmit() {
+      if (!this.validate()) {
+        this.statusMessage = '';
+        return;
+      }
+      // Demo only – we are not storing data.
+      this.statusMessage = `Thanks, ${this.form.name}! This is a demo – your details have not been stored.`;
+      this.form.name = '';
+      this.form.email = '';
+      this.form.category = '';
+      this.errors = {};
+    }
+  }
+}).mount('#newsletter-app');
+
+// ==========================
+// Feature B: FAQ Chatbot
+// ==========================
+const faqData = [
+  {
+    keywords: ['payment', 'pay', 'card'],
+    answer: 'We accept Visa, MasterCard, American Express and PayPal.'
+  },
+  {
+    keywords: ['out of stock', 'sold out', 'missing'],
+    answer: 'If an item is out of stock, we will ship the rest of your order and contact you about the missing item or refund.'
+  },
+  {
+    keywords: ['return', 'refund'],
+    answer: 'You can view our full return and refund policy on the website returns page.'
+  },
+  {
+    keywords: ['security', 'secure', 'safe'],
+    answer: 'Your personal and payment information is protected using leading encryption technologies in transit and at rest.'
+  },
+  {
+    keywords: ['ship internationally', 'overseas', 'international'],
+    answer: 'We currently do not offer international shipping.'
+  },
+  {
+    keywords: ['pickup', 'pick up', 'click and collect'],
+    answer: 'At this stage, all online orders are delivered to your nominated address; in-store pickup is not available.'
+  },
+  {
+    keywords: ['po box', 'p.o. box'],
+    answer: 'Yes, we deliver to PO Box addresses within Australia.'
+  },
+  {
+    keywords: ['track', 'tracking', 'where is my order'],
+    answer: 'You can track your order using the tracking link emailed to you or by logging into your online account.'
+  }
+];
+
+function findFaqAnswer(question) {
+  const q = question.toLowerCase();
+  for (const item of faqData) {
+    const matches = item.keywords.some(keyword => q.includes(keyword));
+    if (matches) return item.answer;
+  }
+  return 'Sorry, I could not find an exact match. Please check our full FAQ or contact customer support.';
+}
+
+(function initChatbot() {
+  const form = document.getElementById('chatbot-form');
+  const input = document.getElementById('chatbot-input');
+  const windowEl = document.querySelector('#chatbot .chat-window');
+
+  if (!form || !input || !windowEl) return;
+
+  function addMessage(text, type) {
+    const div = document.createElement('div');
+    div.className = 'chat-message ' + type;
+    div.innerHTML = `<strong>${type === 'user' ? 'You' : 'Bot'}:</strong> ${text}`;
+    windowEl.appendChild(div);
+    windowEl.scrollTop = windowEl.scrollHeight;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    addMessage(question, 'user');
+    const answer = findFaqAnswer(question);
+    addMessage(answer, 'bot');
+    input.value = '';
+  });
+})();
+</script>
 </body>
 </html>

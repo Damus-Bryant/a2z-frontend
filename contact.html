@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A2Z Recyclers — Contact</title>
+  <meta name="description" content="Contact A2Z Recyclers with enquiries about recycling, workshops, and community projects." />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="topbar" role="banner">
+      <a href="index.html" class="logo" aria-label="A2Z Recyclers Home">
+        <img src="images/logo.png" alt="A2Z Recyclers logo" width="112" height="112">
+      </a>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="purpose.html">Purpose</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="clock-box">
+        <div id="clock" aria-label="Clock widget" role="timer">[clock]</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">CONTACT</h1>
+    </section>
+
+    <section aria-labelledby="contact-intro">
+      <h2 id="contact-intro">Get in touch</h2>
+      <p>If you have questions about recycling, workshops, school visits or our community projects, please contact us using the details or enquiry form below.</p>
+    </section>
+
+    <section aria-label="Contact options" class="feature-section">
+      <!-- Contact details card -->
+      <article class="feature-card" aria-labelledby="contact-details-heading">
+        <h2 id="contact-details-heading">Contact details</h2>
+        <p>You can reach A2Z Recyclers using the following details:</p>
+        <ul>
+          <li><strong>Phone:</strong> (02) 1234 5678</li>
+          <li><strong>Email:</strong> <a href="mailto:info@a2zrecyclers.example">info@a2zrecyclers.example</a></li>
+          <li><strong>Address:</strong> 123 Greenway Road, Eco Park NSW 2000</li>
+        </ul>
+        <p><strong>Workshop &amp; event enquiries:</strong> Please mention the event name and preferred dates in your message.</p>
+      </article>
+
+      <!-- Enquiry form card -->
+      <article class="feature-card" aria-labelledby="enquiry-form-heading">
+        <h2 id="enquiry-form-heading">Send us an enquiry</h2>
+        <p>Fill in the form and we’ll get back to you as soon as possible. Fields marked with * are required.</p>
+
+        <form action="#" method="post" novalidate aria-describedby="contact-status">
+          <div class="form-row">
+            <label for="name">Name *</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              aria-required="true"
+            >
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              aria-required="true"
+            >
+          </div>
+
+          <div class="form-row">
+            <label for="topic">Enquiry type</label>
+            <select id="topic" name="topic">
+              <option value="">Please select</option>
+              <option value="recycling-basics">Recycling basics</option>
+              <option value="workshops">Workshops &amp; school programs</option>
+              <option value="community-projects">Community projects</option>
+              <option value="website">Website feedback</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-required="true"
+            ></textarea>
+          </div>
+
+          <button type="submit">Send message</button>
+
+          <p id="contact-status" class="status" aria-live="polite">
+            This is a demo only – messages are not sent.
+          </p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <ul>
+        <li>&copy; 2024 A2Z Recyclers</li>
+        <li><a href="privacy.html" rel="privacy-policy">Privacy</a></li>
+        <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+        <li><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
+        <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="clock.js"></script>
+</body>
+</html>
